@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Test</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap');
+
+        :root {
+            --root-bg: #0a192f;
+            --bg-primary: #0a192f;
+            --bg-secondary: #0f203b;
+            --accent: #ff6b00;
+            --accent-light: #ffaa66;
+            --text-main: #ccd6f6;
+            --text-muted: #8892b0;
+            --glass-bg: rgba(17, 34, 64, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body, html {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--root-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            max-width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            max-width: 100vw;
+            padding: 1rem 5%;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            overflow: hidden;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            position: relative;
+            text-transform: capitalize;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        /* Mobile Navigation styles */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 1003;
+            position: relative;
+        }
+
+        .hamburger .bar {
+            width: 30px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .navbar {
+                display: flex !important;
+                padding: 1rem 3%;
+                position: fixed;
+            }
+            
+            .hamburger {
+                display: none;
+                z-index: 1003;
+                position: relative;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+
+            /* Mobile responsive navbar - show links horizontally */
+            .navbar .nav-links {
+                display: flex;
+                flex-direction: row;
+                gap: 1rem;
+                opacity: 1;
+                transform: translateY(0);
+                transition: all 0.3s ease;
+            }
+
+            .navbar .nav-links li {
+                margin: 0;
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .navbar .nav-links a {
+                font-size: 0.9rem;
+                color: var(--text-main);
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                position: relative;
+                text-transform: capitalize;
+                padding: 0.5rem 0.8rem;
+                display: block;
+                white-space: nowrap;
+            }
+
+            .navbar .nav-links a:hover, .navbar .nav-links a.active {
+                color: var(--accent);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem 2%;
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .navbar .nav-links {
+                gap: 0.5rem;
+            }
+            
+            .navbar .nav-links a {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 1rem 2%;
+            }
+            
+            /* For very small screens, show hamburger menu */
+            .navbar .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .navbar .nav-links.open {
+                display: flex !important;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: rgba(10, 25, 47, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                opacity: 1;
+                transform: translateY(0);
+                z-index: 999;
+            }
+            
+            .navbar .nav-links.open li {
+                margin: 1.5rem 0;
+                opacity: 1;
+                transform: translateY(0);
+            }
+            
+            .navbar .nav-links.open a {
+                font-size: 1.5rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        /* Test content */
+        .content {
+            padding: 100px 5% 2rem;
+            min-height: 100vh;
+        }
+
+        .test-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .instructions {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--glass-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">PREETHIKA</div>
+        
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <div class="test-section" id="home">
+            <div>
+                <h1>Home Section</h1>
+                <p>Resize your browser to mobile view and test the hamburger menu</p>
+            </div>
+        </div>
+        <div class="test-section" id="about">
+            <div>
+                <h1>About Section</h1>
+            </div>
+        </div>
+        <div class="test-section" id="skills">
+            <div>
+                <h1>Skills Section</h1>
+            </div>
+        </div>
+        <div class="test-section" id="projects">
+            <div>
+                <h1>Projects Section</h1>
+            </div>
+        </div>
+        <div class="test-section" id="contact">
+            <div>
+                <h1>Contact Section</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <strong>Responsive Test Instructions:</strong><br>
+        1. <strong>Desktop (>900px)</strong>: Normal horizontal navbar<br>
+        2. <strong>Tablet (600-900px)</strong>: Horizontal navbar with smaller text<br>
+        3. <strong>Mobile (480-600px)</strong>: Horizontal navbar with compact text<br>
+        4. <strong>Small Mobile (<480px)</strong>: Hamburger menu appears<br>
+        5. Click hamburger to open full-screen overlay menu<br>
+        6. Click any link to close menu
+    </div>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const navLinksItems = navLinks.querySelectorAll('a');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Smooth scrolling
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

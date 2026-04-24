@@ -1,0 +1,65 @@
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+/* NAV LINKS DEFAULT (desktop) */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px;
+  background: white;
+  transition: 0.3s;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;   /* hidden */
+    height: 100vh;
+    width: 70%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+
+    transition: right 0.4s ease-in-out;
+    z-index: 1000;
+  }
+
+  /* THIS IS THE MAIN FIX */
+  .nav-links.open {
+    right: 0;   /* show menu */
+  }
+}
